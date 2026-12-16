@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as ComponentesRouteImport } from './routes/componentes'
+import { Route as FinalidadesRouteImport } from './routes/finalidades'
+import { Route as HistoricoRouteImport } from './routes/historico'
+import { Route as IdentidadesRouteImport } from './routes/identidades'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoRoute = CatalogoRouteImport.update({
+  id: '/catalogo',
+  path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComponentesRoute = ComponentesRouteImport.update({
+  id: '/componentes',
+  path: '/componentes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinalidadesRoute = FinalidadesRouteImport.update({
+  id: '/finalidades',
+  path: '/finalidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoricoRoute = HistoricoRouteImport.update({
+  id: '/historico',
+  path: '/historico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdentidadesRoute = IdentidadesRouteImport.update({
+  id: '/identidades',
+  path: '/identidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/componentes': typeof ComponentesRoute
+  '/finalidades': typeof FinalidadesRoute
+  '/historico': typeof HistoricoRoute
+  '/identidades': typeof IdentidadesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/componentes': typeof ComponentesRoute
+  '/finalidades': typeof FinalidadesRoute
+  '/historico': typeof HistoricoRoute
+  '/identidades': typeof IdentidadesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/catalogo': typeof CatalogoRoute
+  '/componentes': typeof ComponentesRoute
+  '/finalidades': typeof FinalidadesRoute
+  '/historico': typeof HistoricoRoute
+  '/identidades': typeof IdentidadesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/catalogo'
+    | '/componentes'
+    | '/finalidades'
+    | '/historico'
+    | '/identidades'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/catalogo'
+    | '/componentes'
+    | '/finalidades'
+    | '/historico'
+    | '/identidades'
+  id:
+    | '__root__'
+    | '/'
+    | '/catalogo'
+    | '/componentes'
+    | '/finalidades'
+    | '/historico'
+    | '/identidades'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CatalogoRoute: typeof CatalogoRoute
+  ComponentesRoute: typeof ComponentesRoute
+  FinalidadesRoute: typeof FinalidadesRoute
+  HistoricoRoute: typeof HistoricoRoute
+  IdentidadesRoute: typeof IdentidadesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalogo': {
+      id: '/catalogo'
+      path: '/catalogo'
+      fullPath: '/catalogo'
+      preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/componentes': {
+      id: '/componentes'
+      path: '/componentes'
+      fullPath: '/componentes'
+      preLoaderRoute: typeof ComponentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finalidades': {
+      id: '/finalidades'
+      path: '/finalidades'
+      fullPath: '/finalidades'
+      preLoaderRoute: typeof FinalidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/historico': {
+      id: '/historico'
+      path: '/historico'
+      fullPath: '/historico'
+      preLoaderRoute: typeof HistoricoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/identidades': {
+      id: '/identidades'
+      path: '/identidades'
+      fullPath: '/identidades'
+      preLoaderRoute: typeof IdentidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CatalogoRoute: CatalogoRoute,
+  ComponentesRoute: ComponentesRoute,
+  FinalidadesRoute: FinalidadesRoute,
+  HistoricoRoute: HistoricoRoute,
+  IdentidadesRoute: IdentidadesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

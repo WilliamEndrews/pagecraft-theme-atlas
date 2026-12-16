@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Studio architecture
+- Keep prototype data in the shared StudioProvider session, without remote services or browser persistence, because this is an explicitly frontend-only reference.
+- Keep ordered block operations and immutable publication snapshots in studio-model.ts, because all editing paths must enforce the same governance rules.
+- Separate email rendering from editor controls through EmailDocument's preview mode, because previews must never include selection or editing affordances.
+- Keep interface brand tokens in styles.css and email themes in studio-model.ts; keep email-safe typography independent of interface fonts.
+- Keep URL filters and navigation in TanStack file routes and reusable studio views in components/studio, because the prototype must preserve navigable and shareable sections.
+- Use official emblem assets only when supplied, because the institutional proportions cannot be reconstructed from the color spectrum.
