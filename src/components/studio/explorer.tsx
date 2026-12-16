@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 import { library, type BlockKind, createBlock, moveBlock } from "@/lib/studio-model";
 import { useStudio } from "./store";
-import { Tool } from "./primitives";
+import { Tool, OfficialLogo } from "./primitives";
 export const blockIcons: Partial<Record<BlockKind, typeof Heading1>> = {
   header: LayoutTemplate,
   footer: Rows3,
@@ -75,7 +75,6 @@ export function Explorer({
       (tab !== "recentes" || state.recent.includes(i.kind)),
   );
   const insert = (kind: BlockKind) => {
-    if (kind === "emblem") return;
     const b = createBlock(kind, crypto.randomUUID());
     const blocks = [...document.blocks];
     blocks.splice(insertAt ?? blocks.length, 0, b);
@@ -244,14 +243,15 @@ export function Explorer({
                             <button
                               className="component-insert"
                               onClick={() => insert(i.kind)}
-                              disabled={i.kind === "emblem"}
                               aria-label={`Inserir ${i.name}`}
-                              title={
-                                i.kind === "emblem" ? "Aguardando emblema oficial" : i.description
-                              }
+                              title={i.description}
                             >
                               <div className={`component-visual visual-${i.kind}`}>
-                                <Icon size={22} strokeWidth={1.4} />
+                                {i.kind === "emblem" ? (
+                                  <OfficialLogo className="library-official-logo" />
+                                ) : (
+                                  <Icon size={22} strokeWidth={1.4} />
+                                )}
                                 <span className="visual-lines">
                                   <i />
                                   <i />

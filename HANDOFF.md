@@ -16,7 +16,7 @@ Fluxo: escolher modelo → selecionar bloco → editar conteúdo e propriedades 
 - Creme: #f7f3ea / #2a241c / #fffcf7 / #f3eee4 / #d9d0c0 / #2a241c / #f7f3ea / #6b6256 / #c97b3a.
 - Blueprint: #152238 / #d8eef8 / #1c2d48 / #213553 / #3a5678 / #7ec8e8 / #122033 / #9bb6cc / #7ec8e8.
 - Espectro fixo: coral #ed5362, laranja #f58c47, amarelo #f0cc46, verde #55ad77, azul #4b9ee4, índigo #6268ce, violeta #9d61ce. Acentos discretos, não um emblema reconstituído.
-- Foi recebida uma captura de tela da identidade como referência, não um emblema isolado. O arquivo oficial do emblema em SVG/PNG ainda não foi fornecido. Sua inserção permanece desabilitada, sem inventar proporções. A assinatura tipográfica é utilizada; o ícone de navegador é provisoriamente uma inicial M, não o emblema oficial.
+- A assinatura oficial foi fornecida em PNG transparente (2172 × 724 px) e incorporada sem recorte, recoloração ou alteração de proporções. É utilizada no cabeçalho do estúdio, na composição de e-mail, na página Identidades e no componente Emblema, agora habilitado. No tema Blueprint, recebe uma superfície clara para manter o contraste sem modificar o arquivo. O ícone de navegador deriva da assinatura completa com escala proporcional e área quadrada.
 - Espaçamentos base: 4, 8, 12, 16, 24, 32 px; bordas de 1 px; raios 4–8 px; sombras leves exclusivamente para documento, popovers e janelas.
 - Controles compactos com texto para ações principais; ícones com rótulos e tooltips para ações secundárias. Foco visível, confirmação em diálogo acessível, movimento reduzido e feedback por texto.
 
@@ -81,4 +81,4 @@ Dependências do protótipo: React 19, TanStack Start/Router, Tailwind 4, Radix 
 
 Testes automatizados cobrem desfazer/refazer, limpeza do futuro, snapshots publicados, nova versão ao editar publicação, revisão retornando a rascunho, reordenação, proporções, links e contraste. Verificação no navegador em 1280×1800 e 390×844 cobre edição, tipografia, espaçamento, alinhamento, largura direta pelo canvas, reordenação, duplicação, biblioteca, inserção/remoção, troca de painéis móveis, prévia, laboratório, todos os temas, publicação, nova versão de trabalho, catálogo, finalidades, arquivamento e comparação. Foram aprovados 9 testes em 2 arquivos, sem erros de página nos fluxos exercitados.
 
-Pendência externa: receber o emblema oficial. A aplicação não deve ser apresentada como integrada ao Hub ou como renderizador validado em todos os clientes de e-mail.
+O emblema oficial já foi fornecido e incorporado. A aplicação não deve ser apresentada como integrada ao Hub ou como renderizador validado em todos os clientes de e-mail.

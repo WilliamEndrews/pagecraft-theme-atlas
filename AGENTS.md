@@ -36,3 +36,5 @@ use the editor.
 - Keep interface brand tokens in styles.css and email themes in studio-model.ts; keep email-safe typography independent of interface fonts.
 - Keep URL filters and navigation in TanStack file routes and reusable studio views in components/studio, because the prototype must preserve navigable and shareable sections.
 - Use official emblem assets only when supplied, because the institutional proportions cannot be reconstructed from the color spectrum.
+
+- Render the supplied full official logo through OfficialLogo with intrinsic proportions and a light support surface on Blueprint; never recolor or crop the mark, because its integrated signature must remain intact.

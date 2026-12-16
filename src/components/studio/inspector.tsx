@@ -241,7 +241,9 @@ export function Inspector({
                     value={block.alt}
                     onChange={(e) => patch({ alt: e.target.value })}
                   />
-                  <span className="field-hint">Arquivo oficial ainda não fornecido.</span>
+                  <span className="field-hint">
+                    Assinatura oficial em PNG. Proporções e cores preservadas.
+                  </span>
                 </label>
               )}
             </Section>

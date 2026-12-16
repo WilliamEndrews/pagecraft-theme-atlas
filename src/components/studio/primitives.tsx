@@ -3,6 +3,29 @@ import * as Tooltip from "@radix-ui/react-tooltip";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, ChevronDown, ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import officialLogo from "@/assets/mesa-criativa-logo.asset.json";
+export function OfficialLogo({
+  className = "",
+  alt = "Mesa Criativa — assinatura oficial",
+  priority = false,
+}: {
+  className?: string;
+  alt?: string;
+  priority?: boolean;
+}) {
+  return (
+    <span className={`official-logo ${className}`}>
+      <img
+        src={officialLogo.url}
+        alt={alt}
+        width={2172}
+        height={724}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+      />
+    </span>
+  );
+}
 export function Tool({
   label,
   children,
@@ -111,9 +134,7 @@ export function AppHeader() {
     <>
       <header className="app-header">
         <Link to="/" className="brand">
-          <span className="brand-title">
-            Mesa Criativa<span className="brand-dot">.</span>
-          </span>
+          <OfficialLogo className="header-official-logo" priority />
           <span className="brand-rule" />
           <span className="brand-product">
             The Table Listen<span>ESTÚDIO VISUAL DE COMUNICAÇÃO</span>

@@ -30,7 +30,7 @@ import {
   type Version,
 } from "@/lib/studio-model";
 import { useStudio } from "./store";
-import { Modal, Spectrum } from "./primitives";
+import { Modal, Spectrum, OfficialLogo } from "./primitives";
 import { EmailDocument } from "./email-canvas";
 import { blockIcons } from "./explorer";
 export type CatalogSection = "models" | "identities" | "components" | "purposes" | "history";
@@ -226,12 +226,12 @@ export function CatalogPage({
       {section === "identities" && (
         <>
           <div className="identity-intro">
-            <Spectrum />
+            <OfficialLogo className="identity-official-logo" />
             <div>
               <strong>Mesa Criativa</strong>
               <p>Identidade institucional · Espectro de sete cores, sempre na mesma ordem.</p>
             </div>
-            <span className="identity-note">Emblema oficial aguardando arquivo</span>
+            <span className="identity-note">Assinatura oficial · PNG transparente</span>
           </div>
           <div className="theme-grid">
             {(["azul", "creme", "blueprint"] as ThemeName[]).map((theme) => {
@@ -382,7 +382,11 @@ export function CatalogPage({
                 return (
                   <article key={item.kind} className="full-component-card">
                     <div className={`full-component-visual visual-${item.kind}`}>
-                      <Icon size={34} strokeWidth={1.3} />
+                      {item.kind === "emblem" ? (
+                        <OfficialLogo className="catalog-official-logo" />
+                      ) : (
+                        <Icon size={34} strokeWidth={1.3} />
+                      )}
                     </div>
                     <span className="model-category">{item.category}</span>
                     <h3>{item.name}</h3>
@@ -390,7 +394,6 @@ export function CatalogPage({
                     <div className="component-card-actions">
                       <button
                         className="button secondary"
-                        disabled={item.kind === "emblem"}
                         onClick={() => {
                           const block = createBlock(item.kind, crypto.randomUUID());
                           edit({ ...document, blocks: [...document.blocks, block] });
@@ -399,7 +402,7 @@ export function CatalogPage({
                         }}
                       >
                         <Plus size={13} />
-                        {item.kind === "emblem" ? "Arquivo pendente" : "Inserir no modelo"}
+                        Inserir no modelo
                       </button>
                       <button
                         className="tool"

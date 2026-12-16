@@ -3532,3 +3532,54 @@ input[type="color"]::-webkit-color-swatch {
     height: 25px;
   }
 }
+
+/* Supplied official signature: preserve every part of the transparent PNG. */
+:root { --brand-support: oklch(1 0 0); }
+.official-logo {
+  display: inline-block;
+  width: 180px;
+  max-width: 100%;
+  line-height: 0;
+  vertical-align: middle;
+}
+.official-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.header-official-logo {
+  width: 160px;
+}
+.email-official-logo {
+  width: 235px;
+}
+.library-official-logo {
+  width: 76px;
+}
+.identity-official-logo {
+  width: 200px;
+  flex-shrink: 0;
+}
+.catalog-official-logo {
+  width: 150px;
+}
+[data-theme="blueprint"] .official-logo {
+  background: var(--brand-support);
+  border-radius: 4px;
+  padding: 6px;
+}
+[data-theme="blueprint"] .email-official-logo {
+  padding: 12px;
+}
+@media (max-width: 640px) {
+  .header-official-logo {
+    width: 138px;
+  }
+  .email-official-logo {
+    width: 225px;
+  }
+  .identity-official-logo {
+    width: 185px;
+  }
+}

@@ -12,15 +12,14 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { type StudioDocument, type Block, themeColors, moveBlock } from "@/lib/studio-model";
-import { Spectrum, Tool } from "./primitives";
+import { Spectrum, Tool, OfficialLogo } from "./primitives";
 export function BlockContent({ block: b, doc }: { block: Block; doc: StudioDocument }) {
   const colors = themeColors[doc.theme];
   switch (b.kind) {
     case "header":
       return (
         <div className="email-header">
-          <Spectrum />
-          <div className="email-brand">{b.text}</div>
+          <OfficialLogo className="email-official-logo" />
           <div className="email-tagline">{b.subtext}</div>
         </div>
       );
@@ -119,12 +118,7 @@ export function BlockContent({ block: b, doc }: { block: Block; doc: StudioDocum
         </>
       );
     case "emblem":
-      return (
-        <div className="emblem-pending">
-          {b.text}
-          <small>{b.subtext}</small>
-        </div>
-      );
+      return <OfficialLogo className="email-official-logo" alt={b.alt} />;
     case "graphic":
       return <Spectrum />;
     case "status":

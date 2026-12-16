@@ -4,4 +4,4 @@
 - [x] Editor estruturado, inspector, histórico e prévias.
 - [x] Laboratório de cores, catálogo, finalidades e versões.
 - [x] Documentação de handoff e testes funcionais/visuais.
-- [ ] Emblema oficial: recebida captura de tela de referência; aguardando SVG/PNG isolado para preservar qualidade e proporções.
+- [x] PNG oficial incorporado no cabeçalho, biblioteca, composição, identidades e ícone do navegador; verificado em desktop e celular.

@@ -201,7 +201,7 @@ export const library: { kind: BlockKind; name: string; category: string; descrip
     kind: "emblem",
     name: "Emblema",
     category: "Identidade",
-    description: "Reservado ao arquivo oficial",
+    description: "Assinatura institucional oficial",
   },
   {
     kind: "graphic",
@@ -269,7 +269,7 @@ export function createBlock(kind: BlockKind, id: string): Block {
     columns: ["Uma boa conversa", "Uma construção em conjunto"],
     status: ["Acesso confirmado", ""],
     support: ["Precisa de ajuda?", "Nossa equipe está aqui para ouvir você."],
-    emblem: ["Emblema oficial", "Envie o arquivo institucional para utilizar este bloco."],
+    emblem: ["Emblema oficial", "Assinatura institucional Mesa Criativa."],
     graphic: ["", ""],
   };
   const text = texts[kind] ?? ["", ""];
